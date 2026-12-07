@@ -6,3 +6,6 @@ solc = "0.8.28"
 
 [fmt]
 line_length = 120
+
+[lint]
+severity = ["high", "med"]

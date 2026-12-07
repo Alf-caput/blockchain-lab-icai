@@ -1,14 +1,30 @@
+# services:
+#   alice:
+#     image: ghcr.io/foundry-rs/foundry:latest
+#     container_name: hucha-alice
+#     working_dir: /workspace/contract/practica-hucha
+#     user: "${UID}:${GID}"
+#     environment:
+#       HOME: /workspace
+#       ETH_RPC_URL: "${ETH_RPC_URL}"
+#     volumes:
+#       - ./build/contract/practica-hucha:/workspace/contract/practica-hucha
+#       # Crear ./runtime/foundry antes en el host
+#       - ./runtime/foundry:/workspace/.foundry
+#     command: ["sleep infinity"]
+
 services:
-  alice:
-    image: ghcr.io/foundry-rs/foundry:latest
-    container_name: hucha-alice
-    working_dir: /workspace/contract/practica-hucha
+  foundry:
+    image: ghcr.io/foundry-rs/foundry:stable
+    container_name: hucha-alice 
+    working_dir: /workspace/practica-hucha
+    entrypoint: ["sleep", "infinity"]
+    init: true
+    restart: unless-stopped
     user: "${UID}:${GID}"
+    env_file: .env
     environment:
-      HOME: /workspace
-      ETH_RPC_URL: "${ETH_RPC_URL}"
+      HOME: /home/foundry
     volumes:
-      - ./build/contract/practica-hucha:/workspace/contract/practica-hucha
-      # Crear ./runtime/foundry antes en el host
-      - ./runtime/foundry:/workspace/.foundry
-    command: ["sleep infinity"]
+      - ./build/contract/practica-hucha:/workspace/practica-hucha
+      - ./runtime/foundry:/home/foundry/.foundry
