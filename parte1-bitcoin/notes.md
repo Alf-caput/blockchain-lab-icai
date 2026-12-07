@@ -1,17 +1,3 @@
-
-
-```bash
-> docker compose run --rm -it electrum-wallet --offline create
-Container parte1-bitcoin-electrum-wallet-run-5ea2dea0665f Creating 
-Container parte1-bitcoin-electrum-wallet-run-5ea2dea0665f Created 
-{
-    "msg": "Please keep your seed in a safe place; if you lose it, you will not be able to restore your wallet.",
-    "path": "/workspace/.electrum/wallets/default_wallet",
-    "seed": "text cabin dismiss hamster involve immune heart include autumn curtain figure type"
-}
-
-```
-
 # Electrum as a docker compose service
 ## 1. Build the image:
 ```bash
@@ -124,6 +110,7 @@ We can load it
 ```
 
 And close it
+
 ```bash
 > docker exec electrum-wallet electrum -w /workspace/.electrum/wallets/default_wallet close_wallet
 true
@@ -136,9 +123,9 @@ true
 ```bash
 > docker exec electrum-wallet electrum getunusedaddress
 bc1qehr65xdazegdzl9tcfl0y3pzch03w8fqdaxf4g
-> qrencode -o address.png 'bc1qehr65xdazegdzl9tcfl0y3pzch03w8fqdaxf4g'
-> ls
-address.png  build  compose.yaml  notas.md  runtime
+> mkdir -p ./artifacts && qrencode -o ./artifacts/address.png 'bc1qehr65xdazegdzl9tcfl0y3pzch03w8fqdaxf4g'
+> ls artifacts 
+address.png
 ```
 
 ## Export private keys
