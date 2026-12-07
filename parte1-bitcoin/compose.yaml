@@ -1,0 +1,16 @@
+services:
+  electrum-wallet:
+    build: ./build/wallet/electrum
+    container_name: electrum-wallet
+    # Usa el UID:GID de .env para acceder a .electrum sin permisos de root
+    user: "${UID}:${GID}"
+    volumes:
+      # Crear ./runtime/electrum antes en el host; si no, Docker la creará como root
+      - ./runtime/electrum:/workspace/.electrum
+    command: ["daemon"]
+
+  cpuminer-multi:
+    build: ./build/miner/cpuminer
+    container_name: cpuminer-multi
+    profiles:
+      - manual
