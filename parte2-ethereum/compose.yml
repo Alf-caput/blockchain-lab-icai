@@ -1,0 +1,64 @@
+services:
+  anvil:
+    image: ghcr.io/foundry-rs/foundry:latest
+    container_name: hucha-anvil
+    entrypoint: ["anvil"]
+    command:
+      - --host
+      - 0.0.0.0
+      - --accounts
+      - "10"
+      - --balance
+      - "1000"
+    ports:
+      - "8545:8545"
+    networks:
+      - hucha_net
+
+  alice:
+    image: ghcr.io/foundry-rs/foundry:latest
+    container_name: hucha-alice
+    working_dir: /workspace
+    user: "${UID}:${GID}"
+    volumes:
+      - ./practica-hucha:/workspace/practica-hucha
+      - ./wallets/alice:/workspace/wallet
+    entrypoint: ["sh", "-c"]
+    command: ["sleep infinity"]
+    depends_on:
+      - anvil
+    networks:
+      - hucha_net
+
+  bob:
+    image: ghcr.io/foundry-rs/foundry:latest
+    container_name: hucha-bob
+    working_dir: /workspace
+    user: "${UID}:${GID}"
+    volumes:
+      - ./wallets/bob:/workspace/wallet
+    entrypoint: ["sh", "-c"]
+    command: ["sleep infinity"]
+    depends_on:
+      - anvil
+    networks:
+      - hucha_net
+
+  carol:
+    image: ghcr.io/foundry-rs/foundry:latest
+    container_name: hucha-carol
+    working_dir: /workspace
+    user: "${UID}:${GID}"
+    volumes:
+      - ./wallets/carol:/workspace/wallet
+    entrypoint: ["sh", "-c"]
+    command: ["sleep infinity"]
+    depends_on:
+      - anvil
+    networks:
+      - hucha_net
+
+networks:
+  hucha_net:
+    name: hucha-net
+    driver: bridge
