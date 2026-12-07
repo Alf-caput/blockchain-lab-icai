@@ -160,7 +160,7 @@ ObjetivoNoAlcanzado()
 ```
 
 ```bash
-> docker exec -it hucha-alice cast send "$CONTRACT" "aportar()" \
+> docker exec -it hucha-alice cast send $CONTRACT "aportar()" \
   --value 0.01ether \
   --account sepolia-deployer
 Enter keystore password:
@@ -205,7 +205,6 @@ docker exec hucha-alice cast call $CONTRACT "saldo()(uint256)"
 docker exec hucha-alice cast call $CONTRACT "objetivoAlcanzado()(bool)"
 docker exec hucha-alice cast call $CONTRACT "retirado()(bool)"
 docker exec hucha-alice cast call $CONTRACT "owner()"
-
 "Viaje"
 50000000000000000 [5e16]
 10000000000000000 [1e16]
@@ -213,7 +212,115 @@ docker exec hucha-alice cast call $CONTRACT "owner()"
 false
 false
 0x0000000000000000000000009a18c1f1ab8ef1d8cadaff66f990c7b98b453421
+
+```
+
+```bash
 > docker exec hucha-alice cast call $CONTRACT "retirar()" --from 0x9A18c1F1aB8EF1D8CAdaFf66F990C7B98b453421
 Error: server returned an error response: error code 3: execution reverted, data: "0x79b9a607"
+
+```
+
+```bash
+> docker exec -it hucha-alice cast send $CONTRACT "aportar()" \
+  --value 0.05ether \
+  --account sepolia-deployer
+Enter keystore password:
+
+blockHash            0x5d45286a2743441b57d6622e1d7d9361e20a757fb2aa3cec02ae5f4946fcfd22
+blockNumber          12290262
+contractAddress      
+cumulativeGasUsed    63326479
+effectiveGasPrice    23016
+from                 0x9A18c1F1aB8EF1D8CAdaFf66F990C7B98b453421
+gasUsed              50122
+logs                 [{"address":"0xfffffffffffffffffffffffffffffffffffffffe","topics":["0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f5
+5a4df523b3ef","0x0000000000000000000000009a18c1f1ab8ef1d8cadaff66f990c7b98b453421","0x000000000000000000000000567f6a8045c49c15dca5325ac758bce3d
+1a8c32c"],"data":"0x00000000000000000000000000000000000000000000000000b1a2bc2ec50000","blockHash":"0x5d45286a2743441b57d6622e1d7d9361e20a757fb2
+aa3cec02ae5f4946fcfd22","blockNumber":"0xbb88d6","blockTimestamp":"0x6b16f588","transactionHash":"0xc6853dcfadfe0d082cf4d2cda1ab356a94f8ac8127c
+c122c822c203ec9dfe8b3","transactionIndex":"0x4f","logIndex":"0x79","removed":false},{"address":"0x567f6a8045c49c15dca5325ac758bce3d1a8c32c","to
+pics":["0x604260410b75b1e54e36497fb4a89332143066817bce767ef50db8f412e19162","0x0000000000000000000000009a18c1f1ab8ef1d8cadaff66f990c7b98b453421
+"],"data":"0x00000000000000000000000000000000000000000000000000b1a2bc2ec50000","blockHash":"0x5d45286a2743441b57d6622e1d7d9361e20a757fb2aa3cec0
+2ae5f4946fcfd22","blockNumber":"0xbb88d6","blockTimestamp":"0x6b16f588","transactionHash":"0xc6853dcfadfe0d082cf4d2cda1ab356a94f8ac8127cc122c82
+2c203ec9dfe8b3","transactionIndex":"0x4f","logIndex":"0x7a","removed":false}]
+logsBloom            0x000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000080000000000000000000
+00000000000000000000000000000008000000000000000000000000000000000000000000000010004000002000000100000000000001000000000000000010000000000000000
+00000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000000000000000000000000000000020000200000000000800
+0000000400000000000000008000000000000000400000000000000000000000000000080000000000000000000000000400000000
+root                 
+status               1 (success)
+transactionHash      0xc6853dcfadfe0d082cf4d2cda1ab356a94f8ac8127cc122c822c203ec9dfe8b3
+transactionIndex     79
+type                 2
+blobGasPrice         
+blobGasUsed          
+to                   0x567F6a8045C49C15Dca5325AC758bCe3d1A8C32C
+
+```
+
+```bash
+> docker exec hucha-alice cast balance 0x9A18c1F1aB8EF1D8CAdaFf66F990C7B98b453421 --ether
+0.292494487116339075
+
+```
+
+```bash
+> docker exec -it hucha-alice cast send $CONTRACT "retirar()" \
+  --account sepolia-deployer
+Enter keystore password:
+
+blockHash            0x18c574f628e7e75fbe7ee109fb231a9ec016fc376bd20962ef6c181287056e01
+blockNumber          12290290
+contractAddress      
+cumulativeGasUsed    61691282
+effectiveGasPrice    25879
+from                 0x9A18c1F1aB8EF1D8CAdaFf66F990C7B98b453421
+gasUsed              143279
+logs                 [{"address":"0x567f6a8045c49c15dca5325ac758bce3d1a8c32c","topics":["0x0f03616d91da279c94798e7c7e176bf320a7e4722e68b134c8f8
+3dbc0bf43a4b","0x0000000000000000000000009a18c1f1ab8ef1d8cadaff66f990c7b98b453421"],"data":"0x0000000000000000000000000000000000000000000000000
+0d529ae9e860000","blockHash":"0x18c574f628e7e75fbe7ee109fb231a9ec016fc376bd20962ef6c181287056e01","blockNumber":"0xbb88f2","blockTimestamp":"0x
+6b16f6d8","transactionHash":"0xd957f00fc6aaffd3cec00df616f75cb6ec74d63397cc06443701049fa8567e70","transactionIndex":"0x46","logIndex":"0x7b","r
+emoved":false},{"address":"0xfffffffffffffffffffffffffffffffffffffffe","topics":["0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df52
+3b3ef","0x000000000000000000000000567f6a8045c49c15dca5325ac758bce3d1a8c32c","0x0000000000000000000000009a18c1f1ab8ef1d8cadaff66f990c7b98b453421
+"],"data":"0x00000000000000000000000000000000000000000000000000d529ae9e860000","blockHash":"0x18c574f628e7e75fbe7ee109fb231a9ec016fc376bd20962e
+f6c181287056e01","blockNumber":"0xbb88f2","blockTimestamp":"0x6b16f6d8","transactionHash":"0xd957f00fc6aaffd3cec00df616f75cb6ec74d63397cc064437
+01049fa8567e70","transactionIndex":"0x46","logIndex":"0x7c","removed":false}]
+logsBloom            0x000001000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000
+00000000000000000000000000000008000000000000000000000000000000000000008000000010000000002000000100000000000001000000000000000010000000000000000
+00000000000000000000000000000000008000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000000200000000000800
+0000000400000000000000008000000000000000400000000000000000000000000000080000000000000000000000000400000000
+root                 
+status               1 (success)
+transactionHash      0xd957f00fc6aaffd3cec00df616f75cb6ec74d63397cc06443701049fa8567e70
+transactionIndex     70
+type                 2
+blobGasPrice         
+blobGasUsed          
+to                   0x567F6a8045C49C15Dca5325AC758bCe3d1A8C32C
+
+```
+
+```bash
+> docker exec hucha-alice cast balance 0x9A18c1F1aB8EF1D8CAdaFf66F990C7B98b453421 --ether
+0.352494483408421834
+
+```
+
+```bash
+> docker exec hucha-alice cast call $CONTRACT "nombre()(string)"
+docker exec hucha-alice cast call $CONTRACT "objetivo()(uint256)"
+docker exec hucha-alice cast call $CONTRACT "totalRecaudado()(uint256)"
+docker exec hucha-alice cast call $CONTRACT "saldo()(uint256)"
+docker exec hucha-alice cast call $CONTRACT "objetivoAlcanzado()(bool)"
+docker exec hucha-alice cast call $CONTRACT "retirado()(bool)"
+docker exec hucha-alice cast call $CONTRACT "owner()"
+
+"Viaje"
+50000000000000000 [5e16]
+60000000000000000 [6e16]
+0
+true
+true
+0x0000000000000000000000009a18c1f1ab8ef1d8cadaff66f990c7b98b453421
 
 ```
